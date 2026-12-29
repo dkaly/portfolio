@@ -156,15 +156,19 @@ function renderPortfolio() {
       const title = document.createElement("h3");
       title.textContent = node.title;
 
-      const summary = document.createElement("p");
-      summary.textContent = node.summary;
-
       if (node.date) {
         const time = document.createElement("time");
         time.textContent = node.date;
         item.append(time);
       }
-      item.append(title, summary);
+      item.append(title);
+      const summaries = Array.isArray(node.summary) ? node.summary : [node.summary];
+      summaries.forEach(function (text) {
+        if (!text) return;
+        const summary = document.createElement("p");
+        summary.textContent = text;
+        item.append(summary);
+      });
 
       if (node.stack) {
         const stack = document.createElement("p");

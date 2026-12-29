@@ -115,7 +115,10 @@ window.PORTFOLIO = {
         },
         {
           title: "Coursework",
-          summary: "Data structures and algorithms, discrete mathematics, and advanced programming, in C++. CS50 is in progress.",
+          summary: [
+            "Data structures and algorithms, discrete mathematics, and advanced programming, in C++.",
+            "Harvard's CS50: Intro to computer science completed.",
+          ],
           stack: "",
           href: "",
           media: null,
